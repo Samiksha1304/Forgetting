@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Forget — prototype</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            -webkit-tap-highlight-color: transparent
+        }
+
+        :root {
+            color-scheme: dark;
+            --b: #4F7FE0;
+            --o: #c2500f
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: #464646;
+            font-family: Inter, system-ui, sans-serif;
+            color: #fff;
+            overflow: hidden
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px
+        }
+
+        #fit {
+            position: relative
+        }
+
+        #ph {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 390px;
+            height: 844px;
+            transform-origin: 0 0;
+            border-radius: 40px;
+            overflow: hidden;
+            background: #000
+        }
+
+        #wp {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(1px 1px at 12% 14%, #fff9, transparent), radial-gradient(1px 1px at 78% 9%, #fff8, transparent), radial-gradient(1.5px 1.5px at 30% 30%, #fff7, transparent), radial-gradient(1px 1px at 88% 36%, #fff7, transparent), radial-gradient(1px 1px at 8% 52%, #fff6, transparent), radial-gradient(1px 1px at 62% 24%, #fff6, transparent), radial-gradient(1px 1px at 92% 62%, #fff5, transparent), radial-gradient(1px 1px at 40% 66%, #fff5, transparent), #000
+        }
+
+        .pl {
+            position: absolute;
+            left: 50%;
+            bottom: -553px;
+            width: 760px;
+            height: 760px;
+            margin-left: -380px;
+            border-radius: 50%;
+            background: #050201;
+            box-shadow: inset 0 5px 12px #ff8a3d, inset 0 40px 90px #8a2f0a, 0 -8px 60px #c2500f66;
+            transition: box-shadow 1.6s
+        }
+
+        .rk {
+            position: absolute;
+            left: 194px;
+            top: 345px;
+            width: 2px;
+            height: 200px;
+            background: linear-gradient(#c2522b, transparent);
+            animation: fl 6s ease-in-out infinite
+        }
+
+        .rk:before {
+            content: "";
+            position: absolute;
+            left: -7px;
+            top: -22px;
+            width: 16px;
+            height: 24px;
+            background: #fff;
+            clip-path: polygon(50% 0, 100% 100%, 50% 80%, 0 100%)
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-14px)
+            }
+        }
+
+        .sb {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            padding: 14px 32px 0;
+            display: flex;
+            justify-content: space-between;
+            font-size: 15px;
+            font-weight: 600;
+            z-index: 5;
+            pointer-events: none
+        }
+
+        #scr,
+        #ov {
+            position: absolute;
+            inset: 0
+        }
+
+        #ov {
+            pointer-events: none;
+            z-index: 20
+        }
+
+        #ov>* {
+            pointer-events: auto
+        }
+
+        .lk {
+            position: absolute;
+            inset: 0;
+            text-align: center;
+            padding-top: 96px;
+            cursor: pointer
+        }
+
+        .clk {
+            font-size: 68px;
+            font-weight: 700;
+            letter-spacing: -1px
+        }
+
+        .dt {
+            font-size: 19px;
+            margin-top: 2px
+        }
+
+        .hint {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #8fb0ff
+        }
+
+        .sw {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 132px;
+            font-size: 12px;
+            color: #777
+        }
+
+        .dock {
+            position: absolute;
+            bottom: 40px;
+            left: 24px;
+            right: 24px;
+            display: flex;
+            justify-content: space-between
+        }
+
+        .dk {
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            display: grid;
+            place-items: center;
+            cursor: pointer
+        }
+
+        .grid {
+            position: absolute;
+            top: 96px;
+            left: 24px;
+            right: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 68px);
+            justify-content: space-between;
+            row-gap: 12px
+        }
+
+        .app {
+            text-align: center;
+            cursor: pointer
+        }
+
+        .app i {
+            display: grid;
+            place-items: center;
+            width: 68px;
+            height: 68px;
+            border-radius: 16px;
+            background: #fff;
+            color: #111;
+            font: 700 20px Inter;
+            font-style: normal;
+            transition: all 1.6s ease;
+            transition-delay: inherit
+        }
+
+        .app b {
+            display: block;
+            font-size: 10px;
+            font-weight: 500;
+            color: #bbb;
+            margin-top: 5px;
+            transition: opacity 1.6s;
+            transition-delay: inherit
+        }
+
+        .app.f i {
+            opacity: .1;
+            filter: blur(2.5px);
+            transform: scale(.88);
+            background: #9db4ff !important;
+            color: transparent
+        }
+
+        .app i svg {
+            transition: opacity 1.6s;
+            transition-delay: inherit
+        }
+
+        .app.f i svg {
+            opacity: 0
+        }
+
+        .hb {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            width: 140px;
+            height: 24px;
+            margin-left: -70px;
+            z-index: 4;
+            cursor: pointer
+        }
+
+        .hb:after {
+            content: "";
+            position: absolute;
+            left: 20px;
+            right: 20px;
+            top: 10px;
+            height: 4px;
+            border-radius: 2px;
+            background: #fff6
+        }
+
+        .app.f b {
+            opacity: 0
+        }
+
+        .chip {
+            position: absolute;
+            top: 54px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px 8px 10px;
+            border-radius: 30px;
+            background: rgba(40, 40, 40, .7);
+            backdrop-filter: blur(14px);
+            border: 1px solid #3a3a3a;
+            cursor: pointer;
+            white-space: nowrap;
+            z-index: 3
+        }
+
+        .chip b {
+            display: block;
+            font-size: 13px;
+            font-weight: 600
+        }
+
+        .chip small {
+            font-size: 11px;
+            color: #9a9a9a
+        }
+
+        .chip em {
+            font-style: normal;
+            background: var(--o);
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 10px;
+            padding: 1px 7px
+        }
+
+        .sheet {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            top: 224px;
+            background: rgba(26, 26, 26, .93);
+            backdrop-filter: blur(30px);
+            border-radius: 28px 28px 0 0;
+            border: 1px solid #2e2e2e;
+            animation: up .45s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        @keyframes up {
+            from {
+                transform: translateY(100%)
+            }
+        }
+
+        .sh {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 24px 14px;
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -.4px
+        }
+
+        .x {
+            cursor: pointer;
+            font-size: 28px;
+            font-weight: 300;
+            line-height: 1;
+            padding: 0 4px
+        }
+
+        .srch {
+            margin: 0 24px;
+            height: 52px;
+            border: 1px solid #3a3a3a;
+            border-radius: 10px;
+            background: #1b1b1b;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #aaa
+        }
+
+        .srch input {
+            flex: 1;
+            background: none;
+            border: 0;
+            outline: 0;
+            color: #fff;
+            font: 15px Inter
+        }
+
+        .lg {
+            margin: 12px 24px 0;
+            font-size: 11.5px;
+            color: #8a8a8a
+        }
+
+        .sg {
+            position: absolute;
+            top: 150px;
+            left: 24px;
+            right: 24px;
+            bottom: 0;
+            overflow: auto;
+            padding: 14px 4px 120px;
+            display: grid;
+            grid-template-columns: repeat(4, 68px);
+            justify-content: space-between;
+            row-gap: 14px;
+            scrollbar-width: none
+        }
+
+        .sg .app {
+            position: relative
+        }
+
+        .sg .app i {
+            transition: none
+        }
+
+        .bd {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            font-weight: 700;
+            border: 2px solid #1c1c1c;
+            z-index: 2
+        }
+
+        .k .bd {
+            background: var(--b)
+        }
+
+        .al .bd {
+            background: #fff;
+            color: #111
+        }
+
+        .ft {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 76px;
+            background: linear-gradient(transparent, #141414 60%);
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 0 24px;
+            border-radius: 0 0 0 0
+        }
+
+        .btn {
+            height: 52px;
+            padding: 0 22px;
+            border-radius: 14px;
+            border: 0;
+            background: #fff;
+            color: #111;
+            font: 600 15px Inter;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .btn.g {
+            background: #2b2b2b;
+            color: #fff
+        }
+
+        .btn.sm {
+            height: 38px;
+            padding: 0 14px;
+            font-size: 13px;
+            border-radius: 12px
+        }
+
+        .pg {
+            position: absolute;
+            inset: 0;
+            background: rgba(6, 6, 6, .93);
+            backdrop-filter: blur(24px);
+            padding: 62px 24px 24px;
+            overflow: auto;
+            animation: fi .5s
+        }
+
+        @keyframes fi {
+            from {
+                opacity: 0
+            }
+        }
+
+        .pg h1 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -.6px;
+            margin: 14px 0 4px
+        }
+
+        .sub {
+            font-size: 13px;
+            color: #8a8a8a;
+            line-height: 1.5;
+            margin-bottom: 18px
+        }
+
+        .bk {
+            cursor: pointer;
+            color: #9a9a9a;
+            font-size: 14px
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px 0;
+            border-bottom: 1px solid #1f1f1f
+        }
+
+        .gl {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            border: 1px solid #333;
+            display: grid;
+            place-items: center;
+            font-size: 20px
+        }
+
+        .row .t {
+            flex: 1
+        }
+
+        .row .t b {
+            display: block;
+            font-size: 16px
+        }
+
+        .row .t small {
+            color: #8a8a8a;
+            font-size: 12px
+        }
+
+        .row.on .gl {
+            border-color: var(--b);
+            box-shadow: 0 0 18px #4F7FE055
+        }
+
+        .fld {
+            margin: 14px 0 6px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #7a7a7a
+        }
+
+        .in {
+            width: 100%;
+            height: 50px;
+            border-radius: 12px;
+            border: 1px solid #3a3a3a;
+            background: #161616;
+            color: #fff;
+            padding: 0 14px;
+            font: 16px Inter;
+            outline: 0
+        }
+
+        .seg {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap
+        }
+
+        .seg span {
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            font-size: 13px;
+            cursor: pointer;
+            color: #bbb
+        }
+
+        .seg span.s {
+            background: #fff;
+            color: #111;
+            border-color: #fff
+        }
+
+        .map {
+            height: 150px;
+            border-radius: 16px;
+            border: 1px solid #2c2c2c;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a, #0a0a0a);
+            background-image: linear-gradient(#ffffff0d 1px, transparent 1px), linear-gradient(90deg, #ffffff0d 1px, transparent 1px);
+            background-size: 30px 30px
+        }
+
+        .map u {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            border-radius: 50%;
+            background: #4F7FE022;
+            border: 1.5px dashed var(--b);
+            transform: translate(-50%, -50%);
+            transition: all .3s
+        }
+
+        .map s {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 10px;
+            height: 10px;
+            margin: -5px;
+            border-radius: 50%;
+            background: #fff
+        }
+
+        input[type=range] {
+            width: 100%;
+            accent-color: #4F7FE0;
+            margin-top: 12px
+        }
+
+        .tl {
+            position: relative;
+            padding-left: 26px;
+            margin-top: 10px
+        }
+
+        .tl:before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 6px;
+            bottom: 6px;
+            width: 1px;
+            background: linear-gradient(#555, transparent)
+        }
+
+        .ev {
+            position: relative;
+            padding: 0 0 26px
+        }
+
+        .ev:before {
+            content: "";
+            position: absolute;
+            left: -26px;
+            top: 3px;
+            width: 13px;
+            height: 13px;
+            border-radius: 50%;
+            background: #000;
+            border: 2px solid #666
+        }
+
+        .ev.e:before {
+            background: var(--b);
+            border-color: var(--b)
+        }
+
+        .ev b {
+            font-size: 15px;
+            display: block
+        }
+
+        .ev small {
+            color: #8a8a8a;
+            font-size: 12px
+        }
+
+        .nt {
+            padding: 14px 0;
+            border-bottom: 1px solid #1f1f1f;
+            font-size: 14px
+        }
+
+        .nt small {
+            color: #8a8a8a;
+            display: block;
+            font-size: 11px;
+            margin-bottom: 3px
+        }
+
+        .nt p {
+            transition: filter .8s
+        }
+
+        .nt.bl p {
+            filter: blur(6px)
+        }
+
+        .empty {
+            text-align: center;
+            color: #777;
+            font-size: 14px;
+            margin-top: 70px;
+            line-height: 1.6
+        }
+
+        .dim {
+            position: absolute;
+            inset: 0;
+            background: #000a;
+            animation: fi .3s
+        }
+
+        .pop {
+            position: absolute;
+            left: 14px;
+            right: 14px;
+            bottom: 18px;
+            background: rgba(30, 30, 30, .96);
+            backdrop-filter: blur(30px);
+            border: 1px solid #333;
+            border-radius: 26px;
+            padding: 22px;
+            animation: up .4s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .pop h3 {
+            font-size: 19px;
+            margin-bottom: 6px
+        }
+
+        .pop p {
+            font-size: 13px;
+            color: #aaa;
+            line-height: 1.5;
+            margin-bottom: 16px
+        }
+
+        .pop .btn {
+            width: 100%;
+            justify-content: center;
+            margin-top: 8px
+        }
+
+        .ctl {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 4px;
+            border-bottom: 1px solid #262626;
+            font-size: 15px;
+            cursor: pointer
+        }
+
+        .ctl small {
+            color: #888
+        }
+
+        .ctl:last-child {
+            border: 0
+        }
+
+        .toast {
+            position: absolute;
+            left: 24px;
+            right: 24px;
+            top: 104px;
+            background: #fff;
+            color: #111;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            animation: fi .3s;
+            z-index: 30;
+            text-align: center;
+            cursor: pointer
+        }
+
+        .rip {
+            position: absolute;
+            left: 50%;
+            top: 60%;
+            width: 40px;
+            height: 40px;
+            margin: -20px;
+            border-radius: 50%;
+            border: 2px solid var(--o);
+            animation: rp 1.4s ease-out forwards;
+            pointer-events: none;
+            z-index: 40
+        }
+
+        @keyframes rp {
+            to {
+                transform: scale(14);
+                opacity: 0
+            }
+        }
+
+        #sim {
+            width: min(390px, 100vw);
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: center;
+            font-size: 12px;
+            padding: 0 8px
+        }
+
+        #sim button,
+        #sim select {
+            height: 30px;
+            border-radius: 15px;
+            border: 1px solid #666;
+            background: #2c2c2c;
+            color: #fff;
+            font: 12px Inter;
+            padding: 0 11px;
+            cursor: pointer
+        }
+    </style>
+</head>
+
+<body>
+    <div id="fit">
+        <div id="ph">
+            <div id="wp">
+                <div class="pl"></div>
+            </div>
+            <div class="rk"></div>
+            <div class="sb"><span>9:41</span><svg width="62" height="12" viewBox="0 0 62 12" fill="#fff">
+                    <rect x="0" y="7" width="3" height="5" rx="1" />
+                    <rect x="5" y="5" width="3" height="7" rx="1" />
+                    <rect x="10" y="2" width="3" height="10" rx="1" />
+                    <path d="M22 4a8 8 0 0 1 10 0l-1.4 1.6a6 6 0 0 0-7.2 0zM25 7a4 4 0 0 1 4 0l-2 2z" />
+                    <rect x="40" y="1" width="21" height="10" rx="3" />
+                </svg></div>
+            <div id="scr"></div>
+            <div id="ov"></div>
+        </div>
+    </div>
+    <div id="sim"><select id="zs"></select><button data-s="in">Enter zone</button><button data-s="out">Leave
+            zone</button><button data-s="n">Incoming notification</button><button data-s="sig">Signal:
+            good</button><button data-s="rs">Reset</button></div>
+    <script>
+        const $ = s => document.querySelector(s), A = ["Notes", "Calculator", "Dictionary", "Docs", "Classroom", "Clock", "Mail", "Slack", "Instagram", "YouTube", "Spotify", "WhatsApp", "Games", "Shopping", "Snapchat", "Netflix", "GPay", "Splitwise", "Airbnb", "Weather", "Files", "Reminders", "Messages", "Browser"];
+        const IC = { Notes: ["#ffcc00", "#ff9f0a", "M7 4h10a1 1 0 011 1v14a1 1 0 01-1 1H7a1 1 0 01-1-1V5a1 1 0 011-1zM9 9h6M9 13h6M9 17h3"], Calculator: ["#636366", "#2c2c2e", "M6 4h12v16H6zM9 8h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"], Dictionary: ["#d9432f", "#8e1b10", "M6 4h11a1 1 0 011 1v15H7a1 1 0 01-1-1zM9 8h6M9 12h4"], Docs: ["#4285f4", "#1a56c4", "M7 3h7l4 4v14H7zM14 3v4h4M9 12h6M9 16h6"], Classroom: ["#34a853", "#1e7e34", "M3 8l9-4 9 4-9 4zM7 10v5c0 1.5 10 1.5 10 0v-5"], Clock: ["#1c1c1e", "#48484a", "M12 4a8 8 0 100 16 8 8 0 000-16zM12 8v4l3 2"], Mail: ["#4facfe", "#1e6fe0", "M4 6h16v12H4zM4 7l8 6 8-6"], Slack: ["#4a154b", "#7a2a7c", "M9 4v16M15 4v16M4 9h16M4 15h16"], Instagram: ["#f9a03c", "#c13584", "M7 4h10a3 3 0 013 3v10a3 3 0 01-3 3H7a3 3 0 01-3-3V7a3 3 0 013-3zM12 8.5a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM17 7h.01"], YouTube: ["#ff3b30", "#c4160a", "M4 8a3 3 0 013-3h10a3 3 0 013 3v8a3 3 0 01-3 3H7a3 3 0 01-3-3zM10 9l5 3-5 3z"], Spotify: ["#1ed760", "#12a049", "M5 9c5-2 10-1 14 1M6 13c4-1.5 8-1 11 1M7 16.5c3-1 6-.5 8 .8"], WhatsApp: ["#25d366", "#0c9b46", "M4 20l1.3-4A8 8 0 118 18.7zM9 9c0 3 3 6 6 6"], Games: ["#5e5ce6", "#3634a3", "M7 8h10a4 4 0 014 4v2a3 3 0 01-5 2l-1-1H9l-1 1a3 3 0 01-5-2v-2a4 4 0 014-4zM8 11v3M6.5 12.5h3M16 12h.01M18 13.5h.01"], Shopping: ["#ff9500", "#e0620a", "M5 8h14l-1 12H6zM9 8a3 3 0 016 0"], Snapchat: ["#fffc00", "#f5d800", "M12 4a4 4 0 00-4 4v3l-3 2 3 1-1 3 3-1 2 2 2-2 3 1-1-3 3-1-3-2V8a4 4 0 00-4-4z", "#111"], Netflix: ["#e50914", "#8a0710", "M8 4v16M16 4v16M8 4l8 16"], GPay: ["#ffffff", "#e8eaed", "M4 7h16v10H4zM4 11h16M7 15h3", "#4285f4"], Splitwise: ["#1cc29f", "#0f8f74", "M5 7h14M5 17h14M12 7v10"], Airbnb: ["#ff5a5f", "#d93a40", "M12 4c-2 4-5 8-5 11a5 5 0 0010 0c0-3-3-7-5-11zM12 14a2 2 0 100 .01"], Weather: ["#5ac8fa", "#1e88e5", "M7 18a4 4 0 010-8 5 5 0 019.5 1A3.5 3.5 0 0116.5 18z"], Files: ["#ffb300", "#e08600", "M4 7a1 1 0 011-1h4l2 2h8a1 1 0 011 1v9a1 1 0 01-1 1H5a1 1 0 01-1-1z"], Reminders: ["#ffffff", "#e5e5ea", "M6 8h.01M6 12h.01M6 16h.01M10 8h8M10 12h8M10 16h8", "#ff9500"], Messages: ["#30d158", "#1fa83f", "M5 5h14a1 1 0 011 1v9a1 1 0 01-1 1H10l-4 4v-4H5a1 1 0 01-1-1V6a1 1 0 011-1z"], Browser: ["#0a84ff", "#0050c8", "M12 4a8 8 0 100 16 8 8 0 000-16zM4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"] };
+        const ic = n => { let [a, b, d, s] = IC[n]; return `<i style="background:linear-gradient(145deg,${a},${b})"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${s || "#fff"}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></i>` };
+        const mk = (k, a) => { let o = {}; k.split(",").forEach(x => x && (o[x] = 1)); a.split(",").forEach(x => x && (o[x] = 2)); return o };
+        const NT = { Instagram: "Maya liked your photo", YouTube: "New upload you may like", Slack: "3 new messages in #design", Mail: "Re: Project review", WhatsApp: "Group: who’s coming tonight?", Shopping: "Your order is out for delivery", Games: "Your lives are full", Netflix: "New episode is out", Spotify: "New Friday release" };
+        const D0 = () => ({ zones: [{ id: 1, name: "Classroom", ic: "◐", apps: mk("Notes,Calculator,Dictionary,Docs,Classroom,Clock", "Reminders"), act: "NFC tap", r: 60 }, { id: 2, name: "Home", ic: "○", apps: mk("Spotify,Instagram,WhatsApp,Netflix,Messages,Weather,Games", "Reminders"), act: "Location", r: 90 }, { id: 3, name: "Cafe", ic: "✦", apps: mk("Snapchat,GPay,Splitwise,YouTube,Airbnb", "Messages"), act: "Beacon", r: 40 }, { id: 4, name: "Library", ic: "❖", apps: {}, act: "Location", r: 50 }], active: null, hist: [], buf: [], paused: false, sig: true });
+        let S; try { S = JSON.parse(localStorage.getItem("forget.v1")) } catch (e) { } S = S || D0(); S.view = "lock"; let over = null, D = null, ovl = [];
+        const save = () => { try { localStorage.setItem("forget.v1", JSON.stringify(S)) } catch (e) { } };
+        const Z = id => S.zones.find(z => z.id == id), cur = () => S.active ? Z(S.active) : null;
+        const fg = (a, z, full) => { if (z === "all") return false; if (!full && (S.paused || ovl.includes(a))) return false; return z ? !z.apps[a] : true };
+        const now = () => { let d = new Date(); return d.getHours() + ":" + String(d.getMinutes()).padStart(2, "0") };
+        const ring = f => `<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#333" stroke-width="3"/><circle cx="12" cy="12" r="9" fill="none" stroke="${S.active ? '#4F7FE0' : '#fff'}" stroke-width="3" stroke-dasharray="${56.5 * f} 57" transform="rotate(-90 12 12)" stroke-linecap="round"/></svg>`;
+        const dock = () => `<div class="hb" data-do="ctl"></div><div class="dock"><div class="dk" style="background:linear-gradient(#aaa,#666)"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="#222" stroke-width="3"><rect x="2" y="6" width="36" height="26" rx="5"/><circle cx="20" cy="19" r="8"/></svg></div><div class="dk" style="background:#30d158"><svg width="36" height="36" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11 11 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11 11 0 0 0 .6 3.6 1 1 0 0 1-.25 1z"/></svg></div><div class="dk" style="background:#fff"><svg width="34" height="40" viewBox="0 0 24 28"><path d="M12 1a9 9 0 0 0-9 9c0 7 9 17 9 17s9-10 9-17a9 9 0 0 0-9-9z" fill="#ea4335"/><circle cx="12" cy="10" r="4" fill="#fff"/></svg></div><div class="dk" style="background:linear-gradient(#58a6ff,#ffd24a)"><svg width="42" height="30" viewBox="0 0 42 30"><path d="M0 30l14-18 10 12 6-7 12 13z" fill="#fff9"/></svg></div></div>`;
+        function toast(t, fn) { let e = document.createElement("div"); e.className = "toast"; e.textContent = t; e.onclick = () => { e.remove(); fn && fn() }; $("#ph").appendChild(e); setTimeout(() => e.remove(), 3400) }
+        function haptic() { navigator.vibrate && navigator.vibrate(30); let r = document.createElement("div"); r.className = "rip"; $("#ph").appendChild(r); setTimeout(() => r.remove(), 1500) }
+        function log(k, z) { S.hist.unshift({ t: now(), k, z }) }
+        function chip() { let z = cur(), n = z ? A.filter(a => !fg(a, z)).length : A.length; return `<div class="chip" data-do="ctl">${ring(n / A.length)}<div><b>${z ? z.name : "Everything remembered"}</b><small>${z ? (S.paused ? "Forgetting paused" : !S.sig ? "Location unsure · holding context" : n + " of " + A.length + " apps here") : "Normal mode"}</small></div>${z && S.buf.length ? `<em>${S.buf.length}</em>` : ""}</div>` }
+        function R(p) {
+            let v = S.view, s = $("#scr"); $(".rk").style.display = v == "lock" || v == "home" ? "" : "none";
+            if (v == "lock") { let z = cur(); s.innerHTML = `<div class="lk" data-do="unlock"><div class="clk">${now()}</div><div class="dt">Sat, 21 Nov</div>${z ? `<p class="hint">${z.name} · quietly active</p>` : ""}<p class="sw">Tap to unlock</p></div>${dock()}` }
+            else if (v == "home") home(p); else if (v == "sheet") sheet(); else if (v == "zones") zones(); else if (v == "create") create(); else if (v == "buf") bufv(); else if (v == "hist") hist();
+            OV(); save()
+        }
+        function home(p) {
+            let z = cur(), z0 = p === undefined ? z : p, an = p !== undefined;
+            $("#scr").innerHTML = `<div class="grid">${A.map((a, i) => `<div class="app${fg(a, z0, an) ? " f" : ""}" data-a="${a}">${ic(a)}<b>${a}</b></div>`).join("")}</div>` + dock();
+            let t = [...document.querySelectorAll(".grid .app")]; setTimeout(() => t.forEach((e, i) => { e.style.transitionDelay = an ? ((i * 7) % 24) * 70 + "ms" : "0ms"; e.classList.toggle("f", fg(A[i], z)) }), 60);
+            $(".pl").style.boxShadow = z ? "inset 0 5px 12px #7fa0ff,inset 0 40px 90px #1d3a8a,0 -8px 60px #4F7FE055" : ""
+        }
+        function sheet() { let a = D.apps; $("#scr").innerHTML = `<div class="sheet"><div class="sh">Select apps to borrow<span class="x" data-do="sx">×</span></div><div class="srch">⌕<input id="q" placeholder="Search" data-in="q"></div><div class="lg">${D.mode == "enter" ? "Entering " + Z(D.id).name + " · " : ""}Tap once to borrow · twice for always available · again to forget</div><div class="sg">${A.map(n => `<div class="app ${a[n] == 1 ? "k" : a[n] == 2 ? "al" : ""}" data-t="${n}">${ic(n)}<b>${n}</b>${a[n] ? `<span class="bd">${a[n] == 1 ? "✓" : "∞"}</span>` : ""}</div>`).join("")}</div><div class="ft"><button class="btn" data-do="go">Let’s Go! →</button></div></div>` }
+        function zones() { $("#scr").innerHTML = `<div class="pg"><span class="bk" data-do="home">← Back</span><h1>Zones</h1><p class="sub">Places that shape your phone. You decide what each one remembers.</p>${S.zones.map(z => `<div class="row ${S.active == z.id ? "on" : ""}"><div class="gl">${z.ic}</div><div class="t"><b>${z.name}</b><small>${Object.keys(z.apps).length ? Object.keys(z.apps).length + " borrowed" : "Not set up"} · ${z.act} · ${z.r}m</small></div>${S.active == z.id ? `<button class="btn sm g" data-do="leave">Leave</button>` : `<button class="btn sm" data-do="enter" data-id="${z.id}">Enter</button>`}<span class="x" data-do="edit" data-id="${z.id}">⋯</span></div>`).join("")}<div style="display:flex;gap:10px;margin-top:22px"><button class="btn" data-do="newz">+ New zone</button><button class="btn g" data-do="hist">Timeline</button></div></div>` }
+        function create() { let z = D.z; $("#scr").innerHTML = `<div class="pg"><span class="bk" data-do="zones">← Cancel</span><h1>New zone</h1><div class="fld">Name</div><input class="in" data-in="name" value="${z.name}" placeholder="e.g. Studio"><div class="fld">Identity</div><div class="seg">${["◐", "○", "✦", "❖", "☾", "△"].map(g => `<span class="${z.ic == g ? "s" : ""}" data-c="ic" data-v="${g}">${g}</span>`).join("")}</div><div class="fld">Boundary · ${z.r} m (simulated map)</div><div class="map"><u style="width:${z.r * 1.4}px;height:${z.r * 1.4}px"></u><s></s></div><input type="range" min="20" max="200" value="${z.r}" data-in="r"><div class="fld">Activates by</div><div class="seg">${["Location", "NFC tap", "Beacon", "Manual"].map(g => `<span class="${z.act == g ? "s" : ""}" data-c="act" data-v="${g}">${g}</span>`).join("")}</div><div style="margin-top:26px"><button class="btn" data-do="pick">Choose apps to borrow →</button></div></div>` }
+        function bufv() { let z = cur(); $("#scr").innerHTML = `<div class="pg"><span class="bk" data-do="home">← Back</span><h1>Held quietly</h1><p class="sub">These are waiting, not lost. They arrive when a zone brings that app back.</p>${S.buf.length ? S.buf.map(n => `<div class="nt bl"><small>${n.a} · ${n.t}</small><p>${n.x}</p></div>`).join("") : `<div class="empty">Nothing held.<br>Notifications from resting apps land here.</div>`}${S.buf.length ? `<button class="btn g" style="margin-top:20px" data-do="clr">Clear all</button>` : ""}</div>` }
+        function hist() { $("#scr").innerHTML = `<div class="pg"><span class="bk" data-do="zones">← Back</span><h1>Memory timeline</h1><p class="sub">Which places shaped your phone today.</p>${S.hist.length ? `<div class="tl">${S.hist.map(h => `<div class="ev ${h.k == "e" ? "e" : ""}"><b>${h.k == "e" ? "Forgot for" : "Remembered after"} ${h.z}</b><small>${h.t}</small></div>`).join("")}</div>` : `<div class="empty">Nothing yet.<br>Enter a zone to start the timeline.</div>`}</div>` }
+        function OV() {
+            let o = $("#ov"), z = cur(), h = "";
+            if (over == "ctl") h = `<div class="dim" data-do="oc"></div><div class="pop"><h3>${z ? z.name : "Resting"}</h3><p>${z ? "Apps aren’t deleted — they’re resting. You’re in control." : "Your phone is quiet. A zone brings back just the apps that belong there."}</p><div class="ctl" data-do="buf">Held notifications<small>${S.buf.length} ›</small></div><div class="ctl" data-do="pause">${S.paused ? "Resume forgetting" : "Pause forgetting"}<small>›</small></div>${z ? `<div class="ctl" data-do="pick2">Edit apps for here<small>›</small></div><div class="ctl" data-do="leave">Leave zone<small>›</small></div>` : ""}<div class="ctl" data-do="zones">All zones<small>›</small></div><div class="ctl" data-do="hist">Memory timeline<small>›</small></div><div class="ctl" data-do="emerg" style="color:#ff7a6a">Emergency access<small>Phone always works</small></div></div>`;
+            else if (over && over.f) h = `<div class="dim" data-do="oc"></div><div class="pop"><h3>${over.f} is resting</h3><p>${z ? "Not deleted — it isn’t needed in " + z.name + ", so it rests here." : "Not deleted — it just rests until a zone brings it back."} Need it now? It opens for 5 minutes.</p><button class="btn" data-do="ovr" data-a="${over.f}">Open for 5 min</button><button class="btn g" data-do="oc">Stay quiet</button></div>`;
+            else if (over && over.lap) { let n = Z(over.lap); h = `<div class="dim"></div><div class="pop"><h3>You’re also near ${n.name}</h3><p>Zones overlap here. Stay in ${z.name} or switch? Nothing is lost either way.</p><button class="btn" data-do="enter" data-id="${n.id}" data-sw="1">Switch to ${n.name}</button><button class="btn g" data-do="oc">Stay in ${z.name}</button></div>` }
+            o.innerHTML = h
+        }
+        function enter(id, sw) {
+            let z = Z(id); if (S.active == id) return toast("Already in " + z.name); if (S.active && !sw) { over = { lap: id }; return OV() }
+            over = null; haptic(); D = { mode: "enter", id, apps: { ...z.apps } }; S.view = "sheet"; R(); toast("Entering " + z.name + " — choose what stays"); return;
+            if (!Object.keys(z.apps).length) { D = { mode: "enter", id, apps: {} }; S.view = "sheet"; R(); toast("New place — what should it remember?") }
+            else { S.view = "home"; R(p || null); toast("Entering " + z.name + " · " + Object.keys(z.apps).length + " apps return" + (rel.length ? " · " + rel.length + " notifications arrived" : "")) }
+        }
+        function leave() { let z = cur(); if (!z) return toast("No zone active"); S.active = null; S.paused = false; ovl = []; over = null; haptic(); log("l", z.name); S.view = "home"; R(z); setTimeout(() => toast("Back to quiet — " + z.name + " fades away"), 900) }
+        const H = {
+            unlock: () => { S.view = "home"; R(undefined) }, ctl: () => { over = "ctl"; OV() }, oc: () => { over = null; OV() }, zones: () => { over = null; S.view = "zones"; R() }, hist: () => { over = null; S.view = "hist"; R() }, buf: () => { over = null; S.view = "buf"; R() }, home: () => { S.view = "home"; R() },
+            pause: () => { S.paused = !S.paused; over = null; S.view = "home"; R(S.paused ? cur() : "all"); toast(S.paused ? "Forgetting paused" : "Forgetting resumed") }, emerg: () => { over = null; OV(); toast("Emergency: Phone & Camera are always available · 112") },
+            ovr: e => { let a = e.dataset.a; ovl.push(a); over = null; R(); setTimeout(() => { ovl = ovl.filter(x => x != a); S.view == "home" && R() }, 3e5); toast("Opening " + a + " — it will rest again in 5 min") },
+            enter: e => { over = null; enter(+e.dataset.id, e.dataset.sw) }, leave: () => leave(), clr: () => { S.buf = []; R() },
+            edit: e => { let z = Z(e.dataset.id); D = { mode: "edit", id: z.id, apps: { ...z.apps } }; S.view = "sheet"; R() }, pick2: () => { let z = cur(); over = null; D = { mode: "edit", id: z.id, apps: { ...z.apps } }; S.view = "sheet"; R() },
+            newz: () => { D = { z: { name: "", ic: "◐", r: 60, act: "Location" } }; S.view = "create"; R() }, pick: () => { if (!D.z.name.trim()) return toast("Give your zone a name"); D = { mode: "create", z: D.z, apps: {} }; S.view = "sheet"; R() },
+            sx: () => { S.view = D.mode == "create" ? "create" : D.mode == "edit" ? "zones" : "home"; if (D.mode == "create") D = { z: D.z }; R() },
+            go: () => { let m = D.mode, n = Object.keys(D.apps).length; if (m == "create") { S.zones.push({ id: Date.now(), ...D.z, apps: D.apps }); S.view = "zones"; R(); toast(D.z.name + " created") } else if (m == "enter") { let z = Z(D.id), p = cur(); z.apps = D.apps; S.active = z.id; S.paused = false; ovl = []; log("e", z.name); let rel = S.buf.filter(x => z.apps[x.a]); S.buf = S.buf.filter(x => !z.apps[x.a]); S.view = "home"; haptic(); R(p || null); toast(n ? n + " apps stay · " + (rel.length ? rel.length + " notifications arrived" : "the rest fade away") : "Nothing borrowed — everything rests here"); return } else { let p = cur(); Z(D.id).apps = D.apps; S.view = S.active == D.id ? "home" : "zones"; R(); toast(n ? n + " apps will stay in this zone" : "Nothing borrowed — everything rests here") } }
+        };
+        document.addEventListener("click", e => {
+            let t = e.target.closest("[data-do],[data-t],[data-a],[data-c],[data-s]"); if (!t) return;
+            if (t.dataset.do) return H[t.dataset.do](t);
+            if (t.dataset.t) { let n = t.dataset.t, v = ((D.apps[n] || 0) + 1) % 3; v ? D.apps[n] = v : delete D.apps[n]; sheet(); return }
+            if (t.dataset.c) { D.z[t.dataset.c] = t.dataset.v; create(); return }
+            if (t.dataset.a && S.view == "home") { let z = cur(); if (fg(t.dataset.a, z)) { over = { f: t.dataset.a }; OV() } else toast(t.dataset.a + " opens here (prototype)") }
+            let s = t.dataset.s; if (!s) return;
+            if (s == "in") { if (!S.sig) return toast("Signal weak — use Zones › Enter to join manually"); enter(+$("#zs").value) }
+            if (s == "out") leave();
+            if (s == "n") { let z = cur(); let c = A.filter(a => fg(a, z)); if (!c.length) return toast("Nothing is resting"); let a = c[Math.random() * c.length | 0]; S.buf.unshift({ a, x: NT[a] || "New activity", t: now() }); navigator.vibrate && navigator.vibrate(12); S.view == "home" ? R() : save(); toast(a + " held quietly") }
+            if (s == "sig") { S.sig = !S.sig; t.textContent = "Signal: " + (S.sig ? "good" : "lost"); if (S.view == "home") R(); save() }
+            if (s == "rs") { localStorage.removeItem("forget.v1"); S = D0(); S.view = "lock"; over = null; ovl = []; sim(); R() }
+        });
+        document.addEventListener("input", e => {
+            let k = e.target.dataset.in; if (!k) return;
+            if (k == "q") { let q = e.target.value.toLowerCase(); document.querySelectorAll(".sg .app").forEach(a => a.style.display = a.dataset.t.toLowerCase().includes(q) ? "" : "none") }
+            if (k == "name") D.z.name = e.target.value; if (k == "r") { D.z.r = +e.target.value; let u = $(".map u"); u.style.width = u.style.height = D.z.r * 1.4 + "px"; document.querySelector(".fld:nth-of-type(3)") }
+        });
+        function sim() { $("#zs").innerHTML = S.zones.map(z => `<option value="${z.id}">${z.name}</option>`).join("") }
+        function fit() { let s = Math.min(1, (innerHeight - 52) / 844, innerWidth / 390), f = $("#fit"); f.style.width = 390 * s + "px"; f.style.height = 844 * s + "px"; $("#ph").style.transform = "scale(" + s + ")" }
+        addEventListener("resize", fit); fit(); sim(); R();
+    </script>
+</body>
+
+</html>
